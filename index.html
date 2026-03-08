@@ -1,0 +1,675 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النموذج الاسترشادى للغة الإنجليزية للصف الثالث الثانوي ٢٠٢٦ رقم ٢</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap');
+
+        :root {
+            --primary: #2980b9;
+            --primary-light: #3498db;
+            --secondary: #f39c12;
+            --success: #27ae60;
+            --danger: #c0392b;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --bg-grad: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-grad);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        /* 3D Title Styles & Header */
+        .title-container {
+            text-align: center;
+            padding: 40px 15px;
+            background: #1a252f;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid var(--secondary);
+        }
+
+        .title-3d {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin: 0 0 15px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 
+                0 1px 0 #ccc, 0 2px 0 #c9c9c9, 0 3px 0 #bbb, 0 4px 0 #b9b9b9, 
+                0 5px 0 #aaa, 0 6px 1px rgba(0,0,0,.1), 0 0 5px rgba(0,0,0,.1), 
+                0 1px 3px rgba(0,0,0,.3), 0 3px 5px rgba(0,0,0,.2), 
+                0 5px 10px rgba(0,0,0,.25), 0 10px 10px rgba(0,0,0,.2);
+            transition: all 0.3s ease;
+        }
+
+        .title-3d-ar {
+            font-family: 'Cairo', 'Arial', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            margin: 0 0 25px 0;
+            color: #fff;
+            direction: rtl;
+            text-shadow: 
+                0 1px 0 #ccc, 0 2px 0 #c9c9c9, 0 3px 0 #bbb, 0 4px 0 #b9b9b9, 
+                0 5px 0 #aaa, 0 6px 1px rgba(0,0,0,.1), 0 0 5px rgba(0,0,0,.1), 
+                0 1px 3px rgba(0,0,0,.3), 0 3px 5px rgba(0,0,0,.2), 
+                0 5px 10px rgba(0,0,0,.25), 0 10px 10px rgba(0,0,0,.2);
+            transition: all 0.3s ease;
+        }
+
+        .title-3d:hover, .title-3d-ar:hover {
+            transform: scale(1.02) translateY(-3px);
+            text-shadow: 
+                0 1px 0 var(--primary-light), 0 2px 0 var(--primary-light), 
+                0 3px 0 var(--primary), 0 4px 0 var(--primary), 0 5px 0 #1f6391, 
+                0 6px 1px rgba(0,0,0,.1), 0 0 5px rgba(0,0,0,.1), 
+                0 1px 3px rgba(0,0,0,.3), 0 3px 5px rgba(0,0,0,.2), 
+                0 5px 10px rgba(0,0,0,.25);
+        }
+
+        .subtitle-glow {
+            font-family: 'Cairo', 'Arial', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff;
+            direction: rtl;
+            line-height: 1.6;
+            margin-top: 15px;
+            text-shadow: 
+                0 0 5px #fff, 0 0 10px #fff, 0 0 20px var(--secondary), 
+                0 0 30px var(--secondary), 0 0 40px #e67e22;
+            animation: glow-subtitle 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow-subtitle {
+            from { text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px #f1c40f, 0 0 30px #f1c40f, 0 0 40px #f1c40f; }
+            to { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e67e22, 0 0 40px #e67e22, 0 0 50px #e67e22, 0 0 60px #e67e22; }
+        }
+
+        /* Progress Bar */
+        .progress-wrapper {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .progress-container {
+            width: 85%;
+            margin: 0 auto 10px auto;
+            background-color: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .progress-bar {
+            height: 25px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            text-align: center;
+            line-height: 25px;
+            color: white;
+            font-weight: bold;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .motivational-text {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--secondary);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* Quiz Container */
+        .container {
+            flex: 1;
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto 50px auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .passage-text {
+            background: #fdfefe;
+            padding: 25px;
+            border-left: 6px solid var(--secondary);
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 25px;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #34495e;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            display: none;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--dark);
+            line-height: 1.4;
+        }
+
+        .points-badge {
+            display: inline-block;
+            background: var(--dark);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: var(--light);
+            border: 2px solid #bdc3c7;
+            padding: 18px 25px;
+            font-size: 1.15rem;
+            font-weight: 500;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-align: left;
+            position: relative;
+            color: #2c3e50;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: #eef2f5;
+            border-color: var(--primary-light);
+            transform: translateX(8px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .option-btn.selected {
+            background: #d4e6f1;
+            border-color: var(--primary);
+            box-shadow: inset 0 0 0 2px var(--primary);
+        }
+
+        .option-btn.correct {
+            background: #d5f5e3;
+            border-color: var(--success);
+            color: #1e8449;
+            box-shadow: 0 0 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .option-btn.wrong {
+            background: #fadbd8;
+            border-color: var(--danger);
+            color: #922b21;
+        }
+
+        .feedback {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: none;
+            animation: fadeIn 0.5s;
+            line-height: 1.5;
+        }
+
+        .feedback.show { display: block; }
+        .feedback.correct-feedback { background: #e9f7ef; border-left: 6px solid var(--success); color: #1e8449; }
+        .feedback.wrong-feedback { background: #fdedec; border-left: 6px solid var(--danger); color: #922b21; }
+
+        .btn-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 35px;
+        }
+
+        .action-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.25rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(41, 128, 185, 0.4);
+        }
+
+        .action-btn:hover:not(:disabled) { 
+            background: #1f6391; 
+            transform: translateY(-3px); 
+            box-shadow: 0 8px 20px rgba(41, 128, 185, 0.6);
+        }
+        
+        .action-btn:disabled { 
+            background: #95a5a6; 
+            cursor: not-allowed; 
+            transform: none; 
+            box-shadow: none; 
+        }
+
+        .essay-textarea {
+            width: 100%;
+            height: 180px;
+            padding: 20px;
+            border: 2px solid #bdc3c7;
+            border-radius: 12px;
+            font-size: 1.15rem;
+            resize: vertical;
+            box-sizing: border-box;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .essay-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 8px rgba(41, 128, 185, 0.3);
+        }
+
+        /* Results Screen */
+        .results-screen { display: none; text-align: center; }
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 900;
+            margin: 0 auto 30px auto;
+            border: 12px solid #e1eaf1;
+            box-shadow: 0 0 30px rgba(41, 128, 185, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(41, 128, 185, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(41, 128, 185, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(41, 128, 185, 0); }
+        }
+
+        /* Custom Footer */
+        footer {
+            background: #0d1117;
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: auto;
+            border-top: 6px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-eng {
+            font-size: 1.6rem;
+            font-weight: 900;
+            margin: 0 0 25px 0;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ecf0f1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .footer-ar {
+            font-family: 'Cairo', 'Arial', sans-serif;
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin: 0;
+            color: #fff;
+            text-shadow: 
+                0 0 5px #fff, 0 0 10px #fff, 0 0 20px var(--primary-light), 
+                0 0 30px var(--primary-light), 0 0 40px var(--primary), 
+                0 0 55px var(--primary), 0 0 75px var(--primary);
+            animation: glow-footer 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow-footer {
+            from { text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px #0ff, 0 0 30px #0ff, 0 0 40px #0ff; }
+            to { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #00b3ff, 0 0 40px #00b3ff, 0 0 50px #00b3ff, 0 0 60px #00b3ff; }
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* RTL support for Arabic text */
+        .rtl-text { direction: rtl; text-align: right; font-family: 'Cairo', 'Arial', sans-serif; font-size: 1.3rem; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div class="title-container">
+        <h1 class="title-3d">Secondary 3 English Practice Test (2) - 2026</h1>
+        <h1 class="title-3d-ar">النموذج الاسترشادى للغة الإنجليزية للصف الثالث الثانوي ٢٠٢٦ رقم ٢</h1>
+        <div class="subtitle-glow">
+            تحت إشراف معلمى اللغة الإنجليزية بمدرسة محمد هاشم النقيب الثانوية المشتركة<br>
+            وبرعاية موجهى اللغة الإنجليزية بادارة ميت غمر التعليمية
+        </div>
+    </div>
+
+    <div class="progress-wrapper" id="progressWrap">
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar">0%</div>
+        </div>
+        <div class="motivational-text" id="motivationText">Let's unlock your potential! Start the exam.</div>
+    </div>
+
+    <div class="container" id="quizContainer">
+        <div id="questionScreen">
+            <span class="points-badge" id="pointsBadge">1 Mark</span>
+            <div class="passage-text" id="passageText"></div>
+            <div class="question-text" id="questionText">Loading...</div>
+            
+            <div id="optionsGrid" class="options-grid"></div>
+            <textarea id="essayInput" class="essay-textarea" style="display: none;" placeholder="Type your comprehensive answer here..."></textarea>
+            
+            <div id="feedbackBox" class="feedback"></div>
+
+            <div class="btn-container">
+                <button class="action-btn" id="nextBtn" disabled>Check Answer</button>
+            </div>
+        </div>
+
+        <div class="results-screen" id="resultsScreen">
+            <h2 style="font-size: 2.5rem; color: var(--dark);">Exam Completed!</h2>
+            <div class="score-circle" id="finalScore">0 / 0</div>
+            <h3 style="color: var(--primary); font-size: 1.8rem;">Detailed Feedback</h3>
+            <p style="font-size: 1.2rem; color: #555;">Review your automated grading for the objective section. Essay questions (Literature & Writing) require manual teacher assessment.</p>
+            <button class="action-btn" onclick="location.reload()" style="margin-top: 30px;">Retake Exam</button>
+        </div>
+    </div>
+
+    <footer>
+        <p class="footer-eng">All Rights Reserved ®© Design & Programming by Mahmoud Mohamed</p>
+        <p class="footer-ar">ولاتنسونا من خالص دعائكم بظهر الغيب</p>
+    </footer>
+
+    <script>
+        const quizData = [
+            // Vocabulary & Structure (1 Mark)
+            { type: 'mcq', points: 1, section: 'اسئله موضوعية بدرجة واحدة', question: "1- The people are confident that the government will meet the............ posed by the rising Nile water level.", options: ["a) challengeable", "b) challenging", "c) challenged", "d) challenges"], correct: 3, trick: "Trick: 'meet the challenges' is a strong English collocation meaning to successfully deal with difficult situations." },
+            { type: 'mcq', points: 1, question: "2- The astronauts managed to troubleshoot the shuttle's sudden pause. To troubleshoot means to...........", options: ["a) hinder", "b) diagnose", "c) maximize", "d) transfer"], correct: 1, trick: "Trick: 'Troubleshoot' means to analyze and identify a problem to fix it, which is synonymous with 'diagnose'." },
+            { type: 'mcq', points: 1, question: "3- In the recent decades, severe climate changes have had ............ effects on coastal areas.", options: ["a) trivial", "b) superficial", "c) tolerable", "d) profound"], correct: 3, trick: "Trick: Severe changes cause deep, strong impacts, so 'profound' (deep/intense) fits perfectly." },
+            { type: 'mcq', points: 1, question: "4- Our team put forward a perfect scheme that would guarantee fast and accurate......... of the project.", options: ["a) implementation", "b) explanation", "c) determination", "d) collaboration"], correct: 0, trick: "Trick: A scheme (plan) needs to be executed. 'Implementation' means the process of putting a plan into effect." },
+            { type: 'mcq', points: 1, question: "5- His speech had clear implications that the team would have a new coach next season. The word 'implications' here means.......", options: ["a) sources", "b) effects", "c) hints", "d) customs"], correct: 2, trick: "Trick: 'Implications' refers to things that are suggested without being explicitly stated, like 'hints'." },
+            { type: 'mcq', points: 1, question: "6- I've got myself ............ in problems I've nothing to do with.", options: ["a) dedicated", "b) steamed", "c) entangled", "d) rescued"], correct: 2, trick: "Trick: 'Entangled in' means becoming involved in a difficult or complicated situation you can't easily escape." },
+            { type: 'mcq', points: 1, question: "7- The teacher pretended not to have noticed his mistake to give him a chance for improvement. She had to.........................to it.", options: ["a) wipe with relief", "b) come to a standstill", "c) bear the brunt", "d) turn a blind eye"], correct: 3, trick: "Trick: 'Turn a blind eye' is a famous idiom meaning to intentionally ignore something you know is wrong." },
+            { type: 'mcq', points: 1, question: "8- A smart entrepreneur should... in innovations rather than in capital.", options: ["a) invest", "b) thrive", "c) detect", "d) perform"], correct: 0, trick: "Trick: You 'invest' time/money in innovations expecting a return or future benefit." },
+            { type: 'mcq', points: 1, question: "9- The students.......... well for this event so it is getting everyone's admiration.", options: ["a) has prepared", "b) had been preparing", "c) have been preparing", "d) have prepared"], correct: 2, trick: "Trick: Present Perfect Continuous 'have been preparing' links an action that started in the past to a present result ('is getting')." },
+            { type: 'mcq', points: 1, question: "10- Amal's boss ordered that his instructions ....be carried out literally the following day.", options: ["a) might", "b) had to", "c) need", "d) has to"], correct: 1, trick: "Trick: Reported speech with 'ordered' + obligation in the past requires 'had to'." },
+            { type: 'mcq', points: 1, question: "11- Part of the secretary's daily tasks is to get all reports...............before the manager's arrival.", options: ["a) typing", "b) type", "c) typed", "d) to type"], correct: 2, trick: "Trick: Passive Causative Rule: Get + Object + Past Participle (get reports typed)." },
+            
+            // Reading Comprehension 1
+            { type: 'mcq', points: 1, passage: "Every year, thousands of accidents occur simply because drivers lose focus for a few seconds. One morning last year a man was driving through the center of the town, distracted by the shops. Suddenly a pedestrian stepped off the pavement and was struck by the car. The impact threw the person onto the bonnet before falling onto the road, where a faint trace of blood marked the dust- a heart breaking and distressing reminder of the accident... Responsible driving depends on three essential habits: concentration, foresight, and communication. Following these simple principles can prevent countless tragedies.", question: "12- The suitable title of this passage is '............'", options: ["a) Unavoidable Road Accidents", "b) A life lost, a lesson learned", "c) Tolerable Road Casualties", "d) No Pain, No Gain"], correct: 1, trick: "Trick: The passage tells a story of a tragic accident (life lost) and concludes with rules to avoid them (lesson learned)." },
+            { type: 'mcq', points: 1, question: "13- Last year's accident happened when......", options: ["a) somebody hit into the car with his bike", "b) the driver was talking to someone in the street", "c) a pedestrian stepped into the road suddenly", "d) the driver was looking back to someone in the car"], correct: 2, trick: "Trick: The text explicitly states: 'Suddenly a pedestrian stepped off the pavement and was struck'." },
+            { type: 'mcq', points: 1, question: "14- The sentence that summarizes the last paragraph is '.............'.", options: ["a) Drivers should always use the phone when driving to avoid accidents", "b) Pedestrians need to stay alert so drivers do not hit them", "c) Drivers should use signals and warnings to let others know what they plan to do; otherwise, they may cause casualties", "d) Drivers only need to signal when motorists are driving near them"], correct: 2, trick: "Trick: The final paragraph emphasizes communication, signaling intentions, and predicting dangers to avoid fatal casualties." },
+            { type: 'mcq', points: 1, question: "15- The driver's distraction with the shops tragically resulted in", options: ["a) a damaged car but no one was seriously injured", "b) one casualty and a ruined vehicle", "c) two victims and a destroyed car", "d) an injured driver and a pedestrian lost his life"], correct: 1, trick: "Trick: The police report noted: 'One person killed, one car damaged', matching option B (casualty = victim/death, ruined vehicle = damaged car)." },
+            { type: 'mcq', points: 1, question: "16- According to the passage, many accidents could have been prevented if.......", options: ["a) drivers had followed the three basic safety rules", "b) pedestrians had stopped when the lights are red", "c) cars had been checked carefully before each trip", "d) drivers had lost control when their focus shifted away from driving"], correct: 0, trick: "Trick: The text mentions 'tragedies that could have been avoided if people had followed three simple rules'." },
+            { type: 'mcq', points: 1, question: "17- We can infer from the text that the more distractions the driver finds.......", options: ["a) the less the road casualties", "b) the better the road safety", "c) the more attentive and patient he will be", "d) the less control he will have over the car"], correct: 3, trick: "Trick: Inference: 'A driver loses control whenever attention drifts'. More distractions = less control." },
+            { type: 'mcq', points: 1, question: "18- The driver and the pedestrians were similar in that they both....", options: ["a) concentrated well on the road", "b) acted quickly at the right time", "c) were not paying enough attention to the road", "d) followed all the rules of road safety"], correct: 2, trick: "Trick: The driver was looking at shops, and the pedestrian 'stepped off the pavement' suddenly, showing both lacked attention." },
+            { type: 'mcq', points: 1, question: "19- The scene of 'a faint trace of blood marked the dust' can be described as......", options: ["a) hopeless", "b) painful", "c) vague", "d) comforting"], correct: 1, trick: "Trick: The passage describes the scene as 'heart breaking and distressing', making 'painful' the closest emotional match." },
+
+            // Reading Comprehension 2 (Macbeth)
+            { type: 'mcq', points: 1, passage: "'Macbeth, Act 1, Scene 1 - An Open Place. Thunder and Lightning... Duncan did not know yet that Macbeth was going to kill him... While I was thinking about this, I noticed a man in strange clothes standing in the aisle next to me. I assumed he had come late... 'Do you want to get past?'... The man in the aisle shouted suddenly and ran towards the stage. That was embarrassing, as I suddenly understood why he had not said anything. He was in the play!... After the interval people came into the play from every part of the theatre... 'Wasn't it great? said Dina... why don't you become an actor?'", question: "20- The main idea of this passage is that", options: ["a) embarrassing situations can sometimes spoil people's enjoyment.", "b) Hani and his family were out watching a famous play which they intended to act.", "c) experiencing a different theatre show makes one feel as being part of the incidents.", "d) Hani is inspired with the play and decides he wants to become an actor."], correct: 2, trick: "Trick: Actors performing in the aisles made Hani feel deeply immersed, blurring the line between audience and the play." },
+            { type: 'mcq', points: 1, question: "21- The idea of Hani becoming an actor", options: ["a) appealed to everyone in the family", "b) reminded Hani of his inspiring dream", "c) aroused everyone's joy and laughter", "d) encouraged Hani to join acting at school"], correct: 2, trick: "Trick: When Dina asked Hani to become an actor, the text explicitly says 'We all laughed'." },
+            { type: 'mcq', points: 1, question: "22- The sentence that summarizes the second paragraph is...........", options: ["a) Hani knew the plot of the play and didn't try to spoil it, though he faced an embarrassing situation.", "b) Macbeth is a play which attracts everyone to share the actors the play", "c) Hani finds himself in trouble while trying to guide an audience to his seat", "d) Macbeth is in thunderstorm trying to kill Duncan to become king"], correct: 0, trick: "Trick: He kept quiet to not spoil Duncan's fate, and then embarrassingly spoke to an actor he thought was a late spectator." },
+            { type: 'mcq', points: 1, question: "23- The man in the aisle was actually..", options: ["a) a real soldier in Macbeth's army", "b) acting a role in the play", "c) an audience searching for his seat", "d) playing the role of Macbeth"], correct: 1, trick: "Trick: 'I suddenly understood why he had not said anything. He was in the play!'" },
+            { type: 'mcq', points: 1, question: "24- If Hani had revealed the secret of Macbeth.......", options: ["a) he would have saved Duncan", "b) the play would have been ruined", "c) he would have helped Macbeth", "d) the audience would have been happy"], correct: 1, trick: "Trick: 'I was not going to tell him because then they would have to change the play' (it would ruin the theatrical plot)." },
+            { type: 'mcq', points: 1, question: "25- Next time Hani goes to the theatre he will probably ..........", options: ["a) avoid sitting next to an aisle seat", "b) take an action to help the audience", "c) uncover unknown incidents in the play", "d) stop interference while watching"], correct: 3, trick: "Trick: After feeling embarrassed for interrupting an actor ('I wanted to hide under my seat'), he'll likely stay quiet and not interfere." },
+            { type: 'mcq', points: 1, question: "26- Despite being interrupted by Hani, the man in the aisle............", options: ["a) went on performing for the audience", "b) decided to abandon his seat for Hani", "c) stopped acting and left the stage", "d) sat down quietly in his aisle seat"], correct: 0, trick: "Trick: The actor ignored Hani, 'shouted suddenly and ran towards the stage', staying in character." },
+            { type: 'mcq', points: 1, question: "27- We can learn from the story that......", options: ["a) acting is a rewarding career we all must do", "b) embarrassing situations teach us something", "c) we need to learn acting to avoid embarrassment", "d) family gatherings can cause us trouble"], correct: 1, trick: "Trick: Hani's embarrassing moment taught him how modern, immersive theatre works." },
+
+            // Advanced Grammar & Structure (2 Marks)
+            { type: 'mcq', points: 2, section: 'اسئلة موضوعية بدرجتين', question: "28- Mum wanted to know......... to make the school request her presence.", options: ["a) what I had done", "b) if I had done", "c) what have I done", "d) whether I have done"], correct: 0, trick: "Trick: Indirect Questions use statement word order (Subject + Verb) and tense backshifting ('what I had done' NOT 'what have I done')." },
+            { type: 'mcq', points: 2, question: "29- Do you know how to sign up for an e-mail account or shall I............?", options: ["a) have you to make one", "b) get someone to make it", "c) have it to be made", "d) get it made for you"], correct: 1, trick: "Trick: Active Causative with 'get': get + person + to-infinitive (get someone to make it)." },
+            { type: 'mcq', points: 2, question: "30- Which of the following is structurally correct?", options: ["a) Ali my best friend is thirty year old.", "b) Ali, my best friend, is a thirty years old.", "c) Ali, my best friend, is thirty years old.", "d) Ali my best friend is a thirty year old."], correct: 2, trick: "Trick: Appositives ('my best friend') require commas. When describing age without a noun following, use 'thirty years old'." },
+            { type: 'mcq', points: 2, question: "31- The amazingly shaped statue of the king........... everyone of the visitors", options: ["a) admired", "b) was admired by", "c) had admired", "d) admires"], correct: 1, trick: "Trick: Passive voice is required here because the statue receives the action (admiration) from the visitors ('by everyone')." },
+            { type: 'mcq', points: 2, question: "32- When writing a formal email, you shouldn't.....", options: ["a) state the topic of the email directly in your subject", "b) give casual greetings", "c) introduce yourself or explain your relationship", "d) proofread before sending your email"], correct: 1, trick: "Trick: Formal emails require professional greetings (e.g., Dear Sir/Madam), NOT casual ones (e.g., Hey/What's up)." },
+            { type: 'mcq', points: 2, question: "33- ............ use this slow and old model laptop? There are other upgraded ones available.", options: ["a) Do you have to", "b) Must you", "c) Should you", "d) Could you"], correct: 0, trick: "Trick: 'Do you have to' asks about the necessity of doing something when better options exist." },
+            { type: 'mcq', points: 2, question: "34- A strict policeman doesn't allow..", options: ["a) the law be violated", "b) anyone violate the law", "c) the law being violate", "d) anyone to violate the law"], correct: 3, trick: "Trick: Grammar rule: allow + object + to + infinitive ('allow anyone to violate')." },
+            { type: 'mcq', points: 2, question: "35- No survivors have been recorded in the avalanche catastrophe. All the climbers......... buried under thick layers of ice.", options: ["a) must have", "b) can't have been", "c) must have been", "d) can't have"], correct: 2, trick: "Trick: Strong past deduction (Passive). 'must have been buried' means we are almost 100% sure they were buried based on 'No survivors'." },
+
+            // Translation (Arabic & English) (2 Marks)
+            { type: 'mcq', points: 2, section: 'Choose the correct Arabic translation', question: "36- Man has always explored the world in a try to understand and discover the secrets of the cosmos. He could never resist the desire to find out what's beyond our planet in space.", options: [
+                "a. لقد كان الانسان دائما يستكشف العالم في محاوله لان يفهم ويكتشف اسرار الطبيعه. ولم يفكر يوما في رغبته في اكتشاف ما وراء كوكبنا في الفضاء.",
+                "b. لقد كان الانسان دائما يستكشف العالم في محاوله لان يفهم ويكتشف اسرار الكون. ولم يستطع يوما مقاومة رغبته في اكتشاف ما وراء كوكبنا في الفضاء.",
+                "c. لقد كان الانسان دائما يستكشف العالم في محاوله لان يفتش ويكتشف اسرار الكون. ولم يتخل يوما عن سعيه في اكتشاف ما وراء كوكبنا في الفضاء.",
+                "d. لقد كان الانسان دائما يستكشف العالم في محاوله لان يفهم ويكتشف اسرار الوجود. ولم يتخل يوما عن مقاومة رغبته في اكتشاف ما وراء كوكبنا في الفضاء."
+            ], correct: 1, trick: "Trick: 'Cosmos' translates accurately to 'الكون', and 'never resist' means 'ولم يستطع يوما مقاومة'." },
+            
+            { type: 'mcq', points: 2, question: "37- Land transport can be said to have begun with the invention of the wheel in Mesopotamia over 5,000 years ago. Before that, if one wanted to travel, one walked or rode on the back of an animal.", options: [
+                "a. يقال ان النقل البرى بدأ مع اختراع العجله في بلاد الرافدين منذ خمسة الاف سنه. وقبل هذا اذا اراد ای شخص السفر فكان يسير على قدميه او يمتطي ظهر حيوان.",
+                "b. يعتقد ان السباق الارضى بدأ مع اختراع الدراجه في بلاد الرافدين منذ خمسة الاف سنه. وقبل هذا اذا اراد اى شخص السفر فانه كان يسير على قدميه او يمتطي ظهر حيوان.",
+                "c. يقال ان النقل البرى بدأ مع اكتشاف العجله في بلاد الرافدين منذ خمسة الاف سنه. وبعد هذا اذا اراد اي شخص السفر فانه كان يمشى او يمتطي ظهر حيوان.",
+                "d. يعتقد ان النقل الارضى بدأ مع اختراع العجله في بلاد الرافدين منذ خمسة الاف سنه. وفوق هذا اذا اراد اى شخص السفر فانه كان يمشى او يمتطي ظهر حيوان."
+            ], correct: 0, trick: "Trick: 'Land transport' = النقل البرى. 'Mesopotamia' = بلاد الرافدين. 'Invention' = اختراع." },
+
+            { type: 'mcq', points: 2, section: 'Choose the correct English translation', question: "38- المستشفى مؤسسة شديدة التعقيد ومصممة للتعامل مع العديد من المشاكل. ويمكن أن نرى هذا بالنظر عن قرب فيما يحدث مع مختلف انواع المرضى الذين يتلقوا فيها العلاج.", options: [
+                "a. The hospital is a very complex formation and is designed to deal with a variety of problems. We can see this by locking closely at what happens to the different types of patients who are treated in it.",
+                "b. The hospital is a very complex organization and is designed to deal from a variety of problems. We can see this by looking closely at what happens to the different types of patience who are treated in it.",
+                "c. The hospital is a very complex organization and is signed to deal with a variety of problems. We can see this by looking nearly at what happens to the different types of patients who are treated in it.",
+                "d. The hospital is a very complex foundation and is designed to deal with variety of problems. We can see this by looking closely at what happens to the different types of patients who are treated in it."
+            ], correct: 3, trick: "Trick: Option D handles the translation well without the fatal grammatical typos found in the others (locking, patience, signed)." },
+
+            { type: 'mcq', points: 2, question: "39- الناس لديها اسباب مختلفه للالتحاق بالجامعه . فالبعض ببساطه يريد ان يتعلم ان يكون مستقل والبعض ينظر اليها على انها تجربه مختلفه ولكن الغالبيه مع ذلك يذهبون للجامعة للشغف الحقيقي والاهتمام بالعلم الذي يدرسونه.", options: [
+                "a. People have different reasons for joining university. Some simply want to learn to be independent; others regard it as a different experience. The majority, however, go to university for the real passion and interest in the science they are studying.",
+                "b. People have different factors for going to university. Some simply want to learn to be independent, others regard it as a different opportunity. Most people, however, go to university for a real passion and interest in the science they are studying.",
+                "c. People have different reasons for going to university. Some simply want to learn to be dependent, others see it as a different experience. Many people, despite, go to university for a real passion and interest in the science they are studying.",
+                "d. People have different reasons for going to university. Some simply want to learn to be independent, others regard it as a different experiment. Most people, however, go to university for a rail passion and interest in the science they are studying."
+            ], correct: 0, trick: "Trick: Option A perfectly matches: 'reasons' (أسباب), 'independent' (مستقل), 'experience' (تجربة), 'majority' (الغالبية), 'passion' (شغف)." },
+
+            // Literature / Critical Thinking Essays (2 Marks each)
+            { type: 'essay', points: 2, section: 'اسئله مقاليه بدرجتين', question: "40- How far do you think Edmund's revenge of his enemies compensated for his loss?", modelAnswer: "Model Answer Guide:\nRevenge is rarely a true compensation. While Edmund might have achieved physical retribution or political gains, the moral degradation and internal corruption he suffered overshadowed any 'victory'. Shakespeare often illustrates that revenge brings destruction rather than healing." },
+            { type: 'essay', points: 2, question: "41- Who do you think deserved Edmund's greatest punishment? Why?", modelAnswer: "Model Answer Guide:\nAnswers may vary. A strong answer might argue that Edgar or Gloucester deserved his wrath due to perceived injustices in his upbringing (being illegitimate), or conversely, that Edmund's ambition was purely selfish and no one 'deserved' his cruel machinations, making his own punishment the only justified one." },
+
+            // Writing Essay (5 Marks)
+            { type: 'essay', points: 5, section: 'اسئله مقاليه بخمس درجات', question: "42- Write a body paragraph of not less than six (6) lines on the following topic:\n\"Schools can be attractive in four ways\"", modelAnswer: "Model Answer Guide:\nYour paragraph should have a clear Topic Sentence stating the 4 ways. \nExample Points: 1) Integrating modern technology, 2) Engaging extracurricular activities (sports/arts), 3) Supportive and inspiring teachers, 4) A visually aesthetic and safe campus environment. \nUse transition words (Firstly, Furthermore, In addition, Finally) and ensure grammatical accuracy." }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let maxScore = 0;
+        let answered = false;
+        
+        quizData.forEach(q => { if(q.type === 'mcq') maxScore += q.points; });
+
+        const elements = {
+            progressWrap: document.getElementById('progressWrap'),
+            progressBar: document.getElementById('progressBar'),
+            motivationText: document.getElementById('motivationText'),
+            pointsBadge: document.getElementById('pointsBadge'),
+            passageText: document.getElementById('passageText'),
+            questionText: document.getElementById('questionText'),
+            optionsGrid: document.getElementById('optionsGrid'),
+            essayInput: document.getElementById('essayInput'),
+            feedbackBox: document.getElementById('feedbackBox'),
+            nextBtn: document.getElementById('nextBtn'),
+            questionScreen: document.getElementById('questionScreen'),
+            resultsScreen: document.getElementById('resultsScreen'),
+            finalScore: document.getElementById('finalScore')
+        };
+
+        const motivations = [
+            "Great start! Keep going!", "Excellent focus!", "You're mastering this!", 
+            "Every question makes you stronger!", "Impressive progress!", "Don't stop now, you're on fire!", 
+            "Brilliant mind at work!", "Almost there, finish strong!"
+        ];
+
+        function loadQuestion() {
+            const q = quizData[currentQuestion];
+            answered = false;
+            
+            elements.pointsBadge.textContent = `${q.points} Mark${q.points > 1 ? 's' : ''}`;
+            elements.pointsBadge.style.background = q.points >= 5 ? '#8e44ad' : (q.points > 1 ? 'var(--danger)' : 'var(--dark)');
+            
+            if(q.passage) {
+                elements.passageText.style.display = 'block';
+                elements.passageText.innerHTML = `<strong>📖 Reading Context:</strong><br>${q.passage}`;
+            } else {
+                elements.passageText.style.display = 'none';
+            }
+
+            let secHeader = q.section ? `<span style="display:block; font-size:1.1rem; color:var(--primary); margin-bottom:10px;">${q.section}</span>` : '';
+            elements.questionText.innerHTML = secHeader + q.question;
+            
+            elements.feedbackBox.className = 'feedback';
+            elements.feedbackBox.innerHTML = '';
+            elements.nextBtn.textContent = q.type === 'mcq' ? "Check Answer" : "Submit & View Model Answer";
+            elements.nextBtn.disabled = q.type === 'mcq';
+
+            if (q.type === 'mcq') {
+                elements.optionsGrid.style.display = 'grid';
+                elements.essayInput.style.display = 'none';
+                elements.optionsGrid.innerHTML = '';
+                
+                q.options.forEach((opt, index) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    if (/[\u0600-\u06FF]/.test(opt)) {
+                        btn.classList.add('rtl-text');
+                    }
+                    btn.textContent = opt;
+                    btn.onclick = () => selectOption(index, btn);
+                    elements.optionsGrid.appendChild(btn);
+                });
+            } else {
+                elements.optionsGrid.style.display = 'none';
+                elements.essayInput.style.display = 'block';
+                elements.essayInput.value = '';
+                elements.essayInput.disabled = false;
+                elements.nextBtn.disabled = false;
+            }
+
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function selectOption(index, btn) {
+            if (answered) return;
+            const buttons = elements.optionsGrid.children;
+            for(let b of buttons) b.classList.remove('selected');
+            btn.classList.add('selected');
+            btn.dataset.selectedIndex = index;
+            elements.nextBtn.disabled = false;
+        }
+
+        function checkAnswer() {
+            const q = quizData[currentQuestion];
+            
+            if (q.type === 'mcq') {
+                const selectedBtn = elements.optionsGrid.querySelector('.selected');
+                if (!selectedBtn) return;
+
+                const selectedIndex = parseInt(selectedBtn.dataset.selectedIndex);
+                const buttons = elements.optionsGrid.children;
+
+                answered = true;
+                elements.nextBtn.textContent = "Next Question";
+
+                if (selectedIndex === q.correct) {
+                    selectedBtn.classList.add('correct');
+                    score += q.points;
+                    showFeedback(true, "✅ Correct! " + q.trick);
+                } else {
+                    selectedBtn.classList.add('wrong');
+                    buttons[q.correct].classList.add('correct');
+                    showFeedback(false, "❌ Incorrect. " + q.trick);
+                }
+
+                for(let b of buttons) {
+                    b.disabled = true;
+                    b.style.cursor = 'not-allowed';
+                }
+            } else {
+                answered = true;
+                elements.nextBtn.textContent = "Next Question";
+                elements.essayInput.disabled = true;
+                showFeedback(true, "📝 " + q.modelAnswer);
+            }
+        }
+
+        function showFeedback(isCorrect, text) {
+            elements.feedbackBox.className = `feedback show ${isCorrect ? 'correct-feedback' : 'wrong-feedback'}`;
+            elements.feedbackBox.innerHTML = text.replace(/\n/g, "<br>");
+        }
+
+        function updateProgress() {
+            const progress = (currentQuestion / quizData.length) * 100;
+            elements.progressBar.style.width = `${progress}%`;
+            elements.progressBar.textContent = `${Math.round(progress)}%`;
+            
+            const motIndex = Math.floor((progress / 100) * motivations.length);
+            elements.motivationText.textContent = motivations[Math.min(motIndex, motivations.length - 1)];
+        }
+
+        elements.nextBtn.addEventListener('click', () => {
+            if (!answered) {
+                checkAnswer();
+            } else {
+                currentQuestion++;
+                if (currentQuestion < quizData.length) {
+                    loadQuestion();
+                } else {
+                    showResults();
+                }
+            }
+        });
+
+        function showResults() {
+            elements.questionScreen.style.display = 'none';
+            elements.resultsScreen.style.display = 'block';
+            elements.progressWrap.style.display = 'none';
+            
+            const percentage = Math.round((score / maxScore) * 100);
+            elements.finalScore.textContent = `${score} / ${maxScore}`;
+            
+            if(percentage >= 85) elements.finalScore.style.background = 'var(--success)';
+            else if(percentage >= 50) elements.finalScore.style.background = 'var(--secondary)';
+            else elements.finalScore.style.background = 'var(--danger)';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize Exam
+        loadQuestion();
+    </script>
+</body>
+</html>
+
